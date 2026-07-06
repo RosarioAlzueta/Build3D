@@ -1,26 +1,150 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-syne: var(--font-syne);
+  --font-ibm: var(--font-ibm);
+  --color-red: #c8302a;
+  --color-ink: #0a0a0a;
+
+  /* bump body text — titles use clamp()/text-xl+ and are unaffected */
+  --text-xs: 1rem; /* was 0.75rem  (12px → 16px) */
+  --text-sm: 1.125rem; /* was 0.875rem (14px → 18px) */
+  --text-base: 1.25rem; /* was 1rem     (16px → 20px) */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-radius: 0;
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-ibm), monospace;
+  background-color: #ffffff;
+  color: #0a0a0a;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes color-cycle {
+  0% {
+    color: #e8c018;
+    opacity: 1;
+  }
+  4% {
+    color: #e8c018;
+    opacity: 0.2;
+  }
+  5% {
+    color: #1e3878;
+    opacity: 1;
+  }
+  6% {
+    color: #e8c018;
+    opacity: 0.6;
+  }
+  7% {
+    color: #1e3878;
+    opacity: 1;
+  }
+  22% {
+    color: #1e3878;
+    opacity: 1;
+  }
+  23% {
+    color: #c8302a;
+    opacity: 0.3;
+  }
+  24% {
+    color: #1e3878;
+    opacity: 1;
+  }
+  25% {
+    color: #c8302a;
+    opacity: 1;
+  }
+  26% {
+    color: #1e3878;
+    opacity: 0.5;
+  }
+  27% {
+    color: #c8302a;
+    opacity: 1;
+  }
+  50% {
+    color: #c8302a;
+    opacity: 1;
+  }
+  51% {
+    color: #c8302a;
+    opacity: 0.1;
+  }
+  52% {
+    color: #e8c018;
+    opacity: 1;
+  }
+  53% {
+    color: #c8302a;
+    opacity: 0.7;
+  }
+  54% {
+    color: #e8c018;
+    opacity: 0.3;
+  }
+  55% {
+    color: #e8c018;
+    opacity: 1;
+  }
+  75% {
+    color: #e8c018;
+    opacity: 1;
+  }
+  76% {
+    color: #1e3878;
+    opacity: 0.4;
+  }
+  77% {
+    color: #e8c018;
+    opacity: 1;
+  }
+  78% {
+    color: #1e3878;
+    opacity: 1;
+  }
+  79% {
+    color: #e8c018;
+    opacity: 0.2;
+  }
+  80% {
+    color: #1e3878;
+    opacity: 1;
+  }
+  100% {
+    color: #e8c018;
+    opacity: 1;
+  }
+}
+
+.color-cycle {
+  animation: color-cycle 4s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .color-cycle {
+    animation: none;
+    color: #c8302a;
+  }
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
 }

@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-14T00:00:00Z",
+  "title": "Design System: BUILD.3D",
+  "extensions": {
+    "colorMeta": {
+      "red-signal": {
+        "role": "primary",
+        "displayName": "Rojo Señal",
+        "canonical": "#c8302a",
+        "tonalRamp": [
+          "#1a0705",
+          "#3d1008",
+          "#6b1c0f",
+          "#c8302a",
+          "#d85a50",
+          "#e38078",
+          "#eeaaa4",
+          "#f7d4d1"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta Carbono",
+        "canonical": "#0a0a0a",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#1f1f1f",
+          "#363636",
+          "#555555",
+          "#777777",
+          "#9e9e9e",
+          "#c8c8c8",
+          "#efefef"
+        ]
+      },
+      "gold-alert": {
+        "role": "secondary",
+        "displayName": "Amarillo Alerta",
+        "canonical": "#e8c018",
+        "tonalRamp": [
+          "#2a2200",
+          "#4a3c00",
+          "#6e5800",
+          "#9c7e00",
+          "#c9a800",
+          "#e8c018",
+          "#f0d35a",
+          "#f8eba4"
+        ]
+      },
+      "navy-tech": {
+        "role": "tertiary",
+        "displayName": "Azul Técnico",
+        "canonical": "#1e3878",
+        "tonalRamp": [
+          "#060d1e",
+          "#0d1c3d",
+          "#14285c",
+          "#1e3878",
+          "#2a50a8",
+          "#5278c8",
+          "#8ca4de",
+          "#c5d1ef"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#b0b0b0",
+          "#c4c4c4",
+          "#d4d4d4",
+          "#e2e2e2",
+          "#ebebeb",
+          "#f3f3f3",
+          "#f9f9f9",
+          "#ffffff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline — una sola instancia por página, todo en mayúsculas."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de sección (CATÁLOGO, SERVICIOS). En mayúsculas."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nombres de servicio, títulos de card, subencabezados dentro de sección."
+      },
+      "body": { "displayName": "Body", "purpose": "Descripciones y párrafos. Máx. 65ch de ancho." },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Categorías, kickers, texto de botón. Siempre uppercase con tracking amplio."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "fade-in-scroll",
+        "value": "opacity 0→1, y 28px→0, 0.7s, power2.out",
+        "purpose": "Entrada de secciones y cards al hacer scroll. GSAP ScrollTrigger, start: 'top 88%'. Stagger de 0.15s entre items de lista."
+      },
+      {
+        "name": "color-cycle-glitch",
+        "value": "animation: color-cycle 4s steps(1) infinite",
+        "purpose": "Glitch del acento de la palabra clave en el CTA. Cicla entre Rojo Señal, Amarillo Alerta y Azul Técnico con variaciones de opacidad. Reducida a color estático en prefers-reduced-motion."
+      },
+      {
+        "name": "button-press",
+        "value": "transform: scale(0.97), transition: 150ms",
+        "purpose": "Feedback de hover en botones. El botón 'se hunde' — respuesta física discreta."
+      },
+      {
+        "name": "nav-link-dim",
+        "value": "opacity: 0.5, transition: 150ms",
+        "purpose": "Hover de links de navegación. Apaga en lugar de subrayar."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px",
+        "purpose": "Punto de quiebre principal. Grilla de 1 col → 2-3 cols. Navbar desktop. Hero split columns."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "CTA principal. Fondo Tinta Carbono, texto Papel. Se hunde al hacer hover.",
+      "html": "<button class=\"ds-btn-primary\">PEDIR PRESUPUESTO</button>",
+      "css": ".ds-btn-primary { display: inline-block; padding: 14px 24px; background: #0a0a0a; color: #ffffff; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; border: none; border-radius: 0; cursor: pointer; transition: transform 150ms ease; } .ds-btn-primary:hover { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid #c8302a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "CTA secundario. Borde tinta, fondo transparente.",
+      "html": "<button class=\"ds-btn-ghost\">VER CATÁLOGO</button>",
+      "css": ".ds-btn-ghost { display: inline-block; padding: 14px 24px; background: transparent; color: #0a0a0a; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; border: 1px solid #0a0a0a; border-radius: 0; cursor: pointer; transition: transform 150ms ease; } .ds-btn-ghost:hover { transform: scale(0.97); } .ds-btn-ghost:focus-visible { outline: 2px solid #c8302a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Link de navegación principal. Uppercase mono. Se apaga al hacer hover.",
+      "html": "<a class=\"ds-nav-link\" href=\"#\">CATÁLOGO</a>",
+      "css": ".ds-nav-link { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; color: #0a0a0a; text-decoration: none; transition: opacity 150ms ease; } .ds-nav-link:hover { opacity: 0.5; }"
+    },
+    {
+      "name": "Label / Kicker",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Texto de categoría, numeración de paso, eyebrow. Uppercase mono con tracking extremo.",
+      "html": "<span class=\"ds-label\">Diseño + Fabricación 3D</span>",
+      "css": ".ds-label { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 0.625rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.3em; color: rgba(10,10,10,0.5); border: 1px solid rgba(10,10,10,0.2); padding: 6px 12px; }"
+    },
+    {
+      "name": "Grid Cell",
+      "kind": "card",
+      "refersTo": null,
+      "description": "Unidad de contenido en grilla de bordes. Sin radio, sin sombra, sin fondo elevado.",
+      "html": "<div class=\"ds-grid-wrapper\"><div class=\"ds-grid-cell\"><p class=\"ds-grid-cell__eyebrow\">01</p><h3 class=\"ds-grid-cell__title\">Repuestos <span class=\"ds-grid-cell__accent\">3D</span></h3><p class=\"ds-grid-cell__body\">Fabricamos piezas de repuesto con precisión milimétrica.</p></div></div>",
+      "css": ".ds-grid-wrapper { display: grid; grid-template-columns: 1fr; border-top: 1px solid #0a0a0a; border-left: 1px solid #0a0a0a; } .ds-grid-cell { padding: 40px; border-bottom: 1px solid #0a0a0a; border-right: 1px solid #0a0a0a; } .ds-grid-cell__eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.3em; color: rgba(10,10,10,0.3); margin-bottom: 24px; } .ds-grid-cell__title { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; color: #0a0a0a; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 16px; } .ds-grid-cell__accent { color: #c8302a; } .ds-grid-cell__body { font-family: 'IBM Plex Mono', monospace; font-size: 0.875rem; color: rgba(10,10,10,0.6); line-height: 1.6; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": null,
+      "description": "Campo de formulario. Borde tinta, sin radio. Se engrosa en focus.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field__label\" for=\"pieza\">Descripción de la pieza</label><input class=\"ds-field__input\" id=\"pieza\" type=\"text\" placeholder=\"Ej: soporte motor Toyota Corolla 2008\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 8px; } .ds-field__label { font-family: 'IBM Plex Mono', monospace; font-size: 0.625rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.2em; color: #0a0a0a; } .ds-field__input { font-family: 'IBM Plex Mono', monospace; font-size: 0.875rem; color: #0a0a0a; background: #ffffff; border: 1px solid #0a0a0a; border-radius: 0; padding: 12px 16px; outline: none; transition: border-width 100ms ease; } .ds-field__input::placeholder { color: rgba(10,10,10,0.35); } .ds-field__input:focus { border-width: 2px; } .ds-field__input.error { border-color: #c8302a; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El Calibre de Precisión",
+    "overview": "BUILD.3D es un especialista, no una fábrica. El diseño refleja esa diferencia: sin adornos, sin promesas vagas, sin efectos que no justifiquen su presencia. Cada elemento existe porque cumple una función. La paleta es austera — tinta, papel, un rojo de señal — y la tipografía contrasta dos registros opuestos: Syne en peso máximo para lo que se declara, IBM Plex Mono para lo que se describe.\n\nEl sistema usa bordes como estructura principal. No hay sombras, no hay degradados, no hay superficies elevadas. Las divisiones son cortes: línea de 1px que separa secciones como lo haría una guía de precisión. El rojo aparece en puntos exactos — un acento por sección — para marcar donde hay una decisión a tomar.\n\nEste sistema rechaza explícitamente dos estéticas: la del SaaS genérico y la del catálogo industrial anticuado. El territorio correcto es la mesada del especialista: funcional, ordenada, con herramientas en su lugar exacto.",
+    "keyCharacteristics": [
+      "Tipografía como jerarquía principal",
+      "Bordes como sistema estructural, no decorativo",
+      "Rojo usado una sola vez por pantalla como punto de foco",
+      "Esquinas a 90°, sin suavizados",
+      "Animaciones de scroll discretas; sin coreografía de marketing",
+      "Voz argentina, sin traducir"
+    ],
+    "rules": [
+      {
+        "name": "La Regla del Acento Único",
+        "body": "El Rojo Señal aparece en un solo lugar por sección visible. Dos instancias de rojo en pantalla lo neutralizan como señal. Si hay dudas sobre cuál elemento acenta, el CTA siempre gana.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla de No Inventar",
+        "body": "Amarillo y Azul existen para el glitch del CTA. No extenderlos a botones, tags, o estados sin razón explícita confirmada.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla del Mono Para Todo Lo Técnico",
+        "body": "Cualquier dato que sea una especificación — medidas, plazos, precios, cantidades — va en IBM Plex Mono aunque esté en un contexto visual.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla del Peso Máximo",
+        "body": "Syne solo se usa en 800. El contraste de registro funciona justamente porque Syne siempre está en su forma más declarativa.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla Sin Sombras",
+        "body": "Ningún componente tiene box-shadow en estado de reposo ni en hover. Si un elemento necesita 'levantarse', la respuesta correcta es cambiar el fondo o el borde, no agregar sombra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar el Rojo Señal (#c8302a) en una sola instancia por sección visible.",
+      "Do mantener todos los bordes en 1px solid #0a0a0a.",
+      "Do escribir todos los textos de botón y label en uppercase con letter-spacing: 0.3em.",
+      "Do respetar prefers-reduced-motion en todas las animaciones.",
+      "Do mantener el ancho de columnas de texto en max-w-md o 65ch para párrafos de cuerpo.",
+      "Do escribir en rioplatense argentino: 'necesitás', 'mandá', 'tenés'."
+    ],
+    "donts": [
+      "Don't usar paletas pasteles, sans-serifs lavados, ni ilustraciones isométricas.",
+      "Don't usar el estilo catálogo industrial anticuado: fondos grises, tablas densas, tipografía de PDF técnico de los 90s.",
+      "Don't agregar border-radius a ningún componente propio.",
+      "Don't usar box-shadow en ningún estado.",
+      "Don't usar gradientes, background-clip: text, ni efectos de glassmorphism.",
+      "Don't poner más de una instancia del Rojo Señal en la misma sección visible.",
+      "Don't usar Syne en peso distinto a 800."
+    ]
+  }
+}

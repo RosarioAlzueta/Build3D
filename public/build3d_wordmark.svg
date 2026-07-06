@@ -1,0 +1,12 @@
+<svg width="220" height="50" viewBox="0 0 220 50" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Syne:wght@800&amp;display=swap');
+      .logo-text { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 36px; fill: #000000; letter-spacing: -0.03em; }
+      .logo-dot { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 36px; fill: #C8302A; }
+    </style>
+  </defs>
+  <text x="0" y="40" class="logo-text">BUILD</text>
+  <text x="108" y="40" class="logo-dot">.</text>
+  <text x="118" y="40" class="logo-text">3D</text>
+</svg>
